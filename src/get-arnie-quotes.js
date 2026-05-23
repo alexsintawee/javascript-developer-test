@@ -5,7 +5,18 @@ const { httpGet } = require('./mock-http-interface');
  * @returns {ArnieQuoteResponse}
  */
 const getArnieQuotes = async (urls) => {
-  // TODO: Implement this function.
+  return Promise.all(
+    urls.map(async (url) => {
+      const { status, body } = await httpGet(url);
+      const { message } = JSON.parse(body);
+
+      if (status === 200) {
+        return { 'Arnie Quote': message };
+      }
+
+      return { 'FAILURE': message };
+    }),
+  );
 };
 
 module.exports = {
